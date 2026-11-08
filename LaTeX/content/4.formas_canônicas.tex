@@ -1,0 +1,83 @@
+\section{Formas Canônicas}
+
+\begin{frame}{Função de Transferência de $F_R$ para $T_3$}
+  \begin{align*}
+    G_{3,3}(s) & = \frac{N(s)}{D(s)}                                                        \\[1ex]
+    N(s)       & = -5{,}0\,s^{8} - 1{,}09\cdot10^{3}\,s^{7} - 9{,}58\cdot10^{4}\,s^{6}
+    - 4{,}13\cdot10^{6}\,s^{5} - 8{,}14\cdot10^{7}\,s^{4}                                   \\
+               & \quad - 2{,}45\cdot10^{8}\,s^{3} + 1{,}43\cdot10^{10}\,s^{2}
+    + 1{,}78\cdot10^{11}\,s + 5{,}97\cdot10^{11}                                            \\[1ex]
+    D(s)       & = s^{9} + 302\,s^{8} + 3{,}95\cdot10^{4}\,s^{7} + 2{,}89\cdot10^{6}\,s^{6}
+    + 1{,}27\cdot10^{8}\,s^{5} + 3{,}38\cdot10^{9}\,s^{4}                                   \\
+               & \quad + 5{,}19\cdot10^{10}\,s^{3} + 4{,}19\cdot10^{11}\,s^{2}
+    + 1{,}6\cdot10^{12}\,s + 2{,}23\cdot10^{12}
+  \end{align*}
+\end{frame}
+
+\begin{frame}{Forma Canônica Controlável}
+  \small
+  \begin{equation*}
+    \frac{Y(s)}{U(s)} = \frac{b_{n-1}s^{n-1} + \dots + b_1 s + b_0}
+    {s^n + a_{n-1}s^{n-1} + \dots + a_1 s + a_0}
+  \end{equation*}
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+    \begin{equation*}
+      \mathbf{A}_c =
+      \begin{bmatrix}
+        -a_{n-1} & -a_{n-2} & \dots  & -a_1 & -a_0   \\
+        1        & 0        & \dots  & 0    & 0      \\
+        0        & 1        & \dots  & 0    & 0      \\
+        \vdots   &          & \ddots &      & \vdots \\
+        0        & 0        & \dots  & 1    & 0
+      \end{bmatrix}
+    \end{equation*}
+    \column{0.45\textwidth}
+    \begin{align*}
+      \mathbf{B}_c & = \begin{bmatrix} 1 & 0 & \dots & 0 \end{bmatrix}^\top      \\
+      \mathbf{C}_c & = \begin{bmatrix} b_{n-1} & \dots & b_1 & b_0 \end{bmatrix} \\
+      \mathbf{D}_c & = 0
+    \end{align*}
+  \end{columns}
+  \begin{itemize}
+    \item Controlável porque a entrada influencia todos os estados.
+    \item Matrizes obtidas com \texttt{signal.tf2ss}, do SciPy.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Forma Canônica Observável}
+  Obtida diretamente da forma controlável, por transposição e troca de
+  $\mathbf{B}$ e $\mathbf{C}$:
+  \begin{equation*}
+    \mathbf{A}_o = \mathbf{A}_c^\top, \quad
+    \mathbf{B}_o = \mathbf{C}_c^\top, \quad
+    \mathbf{C}_o = \mathbf{B}_c^\top, \quad
+    \mathbf{D}_o = \mathbf{D}_c
+  \end{equation*}
+  \begin{itemize}
+    \item Observável porque permite determinar os estados internos a partir da saída.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Forma Canônica de Jordan}
+  Usa os autovetores de $\mathbf{A}$ para construir a matriz de transformação
+  $\mathbf{M}$:
+  \begin{equation*}
+    \mathbf{A}_J = \mathbf{M}^{-1}\mathbf{A}\mathbf{M}, \quad
+    \mathbf{B}_J = \mathbf{M}^{-1}\mathbf{B}, \quad
+    \mathbf{C}_J = \mathbf{C}\mathbf{M}, \quad
+    \mathbf{D}_J = \mathbf{D}
+  \end{equation*}
+  \begin{itemize}
+    \item $\mathbf{A}_J$ é diagonal quando $\mathbf{A}$ tem autovetores linearmente independentes suficientes.
+    \item Evidencia, pelos autovalores, comportamentos como oscilações ao longo do tempo.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Comparação das Formas Canônicas}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{../figures/formas_canonicas-T3_FR.png}
+    \caption{Resposta ao degrau unitário em $F_R$: estados (linha superior) e saída $T_3$ (linha inferior).}
+  \end{figure}
+\end{frame}

@@ -1,0 +1,28 @@
+\section{Análise de Estabilidade}
+
+\begin{frame}{Autovalores do Modelo Linearizado}
+  \begin{columns}[T]
+    \column{0.4\textwidth}
+    \begin{equation*}
+      \mathrm{Re}(\boldsymbol{\lambda}) =
+      \begin{bmatrix}
+        -3{,}2 \\ -7{,}0 \\ -7{,}0 \\ -33{,}8 \\ -48{,}0 \\ -48{,}0 \\ -49{,}6 \\ -52{,}9 \\ -52{,}9
+      \end{bmatrix}
+      \mathrm{h^{-1}}
+    \end{equation*}
+    \column{0.6\textwidth}
+    \begin{itemize}
+      \item Todos os autovalores têm parte real negativa: o sistema é estável.
+      \item O autovalor mais lento, $-3{,}2~\mathrm{h^{-1}}$, domina a resposta, com constante de tempo de aproximadamente $0{,}31$ h.
+      \item Os pares com mesma parte real são complexos conjugados, o que indica oscilações amortecidas.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Mapa de Fase}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{../figures/mapa_de_fase.png}
+    \caption{Condições iniciais (pontos pretos) e ponto estacionário (ponto vermelho).}
+  \end{figure}
+\end{frame}
