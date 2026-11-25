@@ -1,5 +1,6 @@
-from .parameters import FR_0, Ff1_0, Ff2_0
-from .utils import pulse
+from lib.utils import pulse
+
+from .constants import FR_0, Ff1_0, Ff2_0
 
 
 def Ff1_func(t, disturb=False):

@@ -67,7 +67,6 @@ T0 = 359.1
 """Feed temperature [K]"""
 
 # --- Initial conditions ---
-
 T1_0 = 432.4
 T2_0 = 427.1
 T3_0 = 432.1

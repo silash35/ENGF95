@@ -20,6 +20,7 @@ Os notebooks são numerados e devem ser lidos em ordem, porque um pode reaprovei
 - `pyproject.toml` → dependências e configuração do projeto, gerenciado com [uv](https://docs.astral.sh/uv/)
 - `uv.lock` → versões exatas das dependências, geradas pelo uv, para reproduzir o mesmo ambiente
 - `src/lib/` → funções auxiliares reutilizadas pelos notebooks
+- `src/model/` → definição simbólica e implementação do modelo matemático do sistema
 - `outputs/` → arquivos exportados por um notebook
 - `figures/` → figuras geradas pelos notebooks e imagens usadas na documentação
 - `LaTeX/` → código-fonte em LaTeX dos slides para o trabalho
