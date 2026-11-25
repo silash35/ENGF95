@@ -58,3 +58,18 @@ def pulse(
         return y0 if np.isscalar(t) else np.full_like(t, y0, dtype=float)
 
     return np.where((t >= step_time) & (t < end_time), y1, y0)
+
+
+def is_controlavel(A, B):
+    # Matriz de controlabilidade
+    Ctl = ctrl.ctrb(A, B)
+
+    # Teste de controlabilidade
+    num_estados = Ctl.shape[0]
+    posto = np.linalg.matrix_rank(Ctl)
+    controlavel = bool(posto == num_estados)
+
+    # Retorno
+    msg = "Sistema controlável" if controlavel else "Sistema incontrolável"
+    print(f"Número de estados: {num_estados}; Posto da matriz: {posto}; {msg}")
+    return controlavel

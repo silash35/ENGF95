@@ -145,13 +145,7 @@ def plot_control(t, x, u, x_sp, save_path=None):
         "Entrada: reciclo",
     ]
 
-    _, axs = plt.subplots(
-        4,
-        3,
-        figsize=(16, 12),
-        sharex=True,
-        constrained_layout=True,
-    )
+    _, axs = plt.subplots(4, 3, figsize=(16, 12), sharex=True, constrained_layout=True)
 
     # Entradas do sistema
     for j in range(3):
@@ -168,13 +162,12 @@ def plot_control(t, x, u, x_sp, save_path=None):
         for c, e in enumerate(estados):
             ax = axs[r, c]
 
-            ax.plot(t, x[:, e], label="Malha fechada")
-            ax.axhline(
-                x_sp[e],
-                color="r",
-                ls="--",
-                label="Setpoint",
-            )
+            if not np.isnan(x_sp[:, e]).all():
+                ax.plot(t, x[:, e], label="Malha fechada")
+                ax.plot(t, x_sp[:, e], color="r", ls="--", label="Setpoint")
+                ax.legend()
+            else:
+                ax.plot(t, x[:, e])
 
             if r == 1:
                 ax.set_title(titulos[c])
@@ -186,6 +179,5 @@ def plot_control(t, x, u, x_sp, save_path=None):
                 ax.set_xlabel("Tempo / h")
 
             ax.grid(True)
-            ax.legend()
 
     plot_and_show(save_path)
