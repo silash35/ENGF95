@@ -2,7 +2,7 @@ import control as ctrl
 import matplotlib.pyplot as plt
 import numpy as np
 
-from lib.utils import input_units, output_units
+from lib.utils import input_labels, input_units, output_units
 
 plt.rcParams.update(
     {
@@ -126,5 +126,66 @@ def plot_fft(t, y, save_path=None):
 
     plt.xlabel(r"Frequência angular / (rad$\cdot$h$^{-1}$)")
     plt.ylabel("Magnitude")
+
+    plot_and_show(save_path)
+
+
+def plot_control(t, x, u, x_sp, save_path=None):
+    linhas = [
+        (f"Temperatura / {output_units[0]}", [0, 1, 2]),
+        ("$x_A$", [3, 5, 7]),
+        ("$x_B$", [4, 6, 8]),
+    ]
+
+    titulos = ["Reator 1", "Reator 2", "Separador"]
+
+    titulos_entradas = [
+        "Entrada: alimentação do reator 1",
+        "Entrada: alimentação do reator 2",
+        "Entrada: reciclo",
+    ]
+
+    _, axs = plt.subplots(
+        4,
+        3,
+        figsize=(16, 12),
+        sharex=True,
+        constrained_layout=True,
+    )
+
+    # Entradas do sistema
+    for j in range(3):
+        ax = axs[0, j]
+
+        ax.plot(t, u[:, j])
+
+        ax.set_title(titulos_entradas[j])
+        ax.set_ylabel(f"{input_labels[j]} / {input_units[j]}")
+        ax.grid(True)
+
+    # Estados do sistema
+    for r, (ylabel, estados) in enumerate(linhas, start=1):
+        for c, e in enumerate(estados):
+            ax = axs[r, c]
+
+            ax.plot(t, x[:, e], label="Malha fechada")
+            ax.axhline(
+                x_sp[e],
+                color="r",
+                ls="--",
+                label="Setpoint",
+            )
+
+            if r == 1:
+                ax.set_title(titulos[c])
+
+            if c == 0:
+                ax.set_ylabel(ylabel)
+
+            if r == 3:
+                ax.set_xlabel("Tempo / h")
+
+            ax.grid(True)
+            ax.legend()
 
     plot_and_show(save_path)
