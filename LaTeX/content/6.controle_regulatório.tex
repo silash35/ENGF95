@@ -1,0 +1,46 @@
+\section{Controle Regulatório}
+
+\begin{frame}{Controlabilidade}
+  Um sistema é controlável quando suas entradas permitem levar os estados de qualquer condição inicial a qualquer estado final, em tempo finito.
+
+  Para o modelo linearizado, a matriz de controlabilidade é:
+  \begin{equation*}
+    \mathcal{C}=
+    \begin{bmatrix}
+      \mathbf{B} & \mathbf{A}\mathbf{B}       & \mathbf{A}^2\mathbf{B} &
+      \cdots     & \mathbf{A}^{n-1}\mathbf{B}
+    \end{bmatrix}
+  \end{equation*}
+
+  O sistema é controlável se $\operatorname{posto}(\mathcal{C})=n$.
+
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item \textbf{Número de estados:} $n=9$
+    \item \textbf{Dimensão da matriz:} $9\times 27$
+    \item \textbf{Posto da matriz:} $9$
+    \item \textbf{Resultado:} sistema controlável.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Controle Regulatório Proporcional}
+  Realimentação de estados com ganho $\mathbf{K}\in\mathbb{R}^{3\times 9}$:
+  \begin{equation*}
+    \mathbf{u}(t)=-\mathbf{K}\mathbf{x}(t)
+    \quad\Rightarrow\quad
+    \dot{\mathbf{x}}(t)=(\mathbf{A}-\mathbf{B}\mathbf{K})\,\mathbf{x}(t)
+  \end{equation*}
+
+  \begin{itemize}
+    \item A dinâmica passa a depender dos autovalores de $\mathbf{A}-\mathbf{B}\mathbf{K}$.
+    \item $\mathbf{K}$ é obtido por \textbf{alocação de polos}, com \texttt{place\_poles}, do SciPy.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Resposta ao Controle Regulatório}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth,trim=0 0 0 7.5cm, clip]{../figures/controle-regulatório.png}
+    \caption{Resposta em malha fechada a uma perturbação inicial de $5$ K em $T_1$: estados e ações de controle. A linha tracejada vermelha é o setpoint.}
+  \end{figure}
+\end{frame}

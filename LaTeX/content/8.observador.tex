@@ -1,0 +1,57 @@
+\section{Observador}
+
+\begin{frame}{Observabilidade}
+  Apenas as temperaturas $T_1$, $T_2$ e $T_3$ são medidas. Os outros 6 estados ($x_{A1}$, $x_{B1}$, $x_{A2}$, $x_{B2}$, $x_{A3}$ e $x_{B3}$) são estimados a partir dessas medidas e das entradas.
+
+  A matriz de observabilidade é:
+  \begin{equation*}
+    \mathcal{O}=
+    \begin{bmatrix}
+      \mathbf{C} \\ \mathbf{C}\mathbf{A} \\ \mathbf{C}\mathbf{A}^2 \\ \vdots \\ \mathbf{C}\mathbf{A}^{n-1}
+    \end{bmatrix}
+  \end{equation*}
+
+  O sistema é observável se $\operatorname{posto}(\mathcal{O})=n$.
+
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item \textbf{Número de estados:} $n=9$
+    \item \textbf{Posto da matriz:} $9$
+    \item \textbf{Resultado:} sistema observável.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Estrutura do Observador}
+  Cópia do modelo linearizado, corrigida pelo erro de saída:
+  \begin{equation*}
+    \dot{\mathbf{x}}_o=\mathbf{A}\mathbf{x}_o+\mathbf{B}\mathbf{u}+\mathbf{K}_o(\mathbf{y}-\mathbf{y}_o),
+    \qquad
+    \mathbf{y}_o=\mathbf{C}\mathbf{x}_o
+  \end{equation*}
+
+  \begin{itemize}
+    \item $\mathbf{x}_o\in\mathbb{R}^9$ é o estado estimado.
+    \item $\mathbf{y}-\mathbf{y}_o$ é a diferença entre as temperaturas medidas e as previstas.
+    \item $\mathbf{K}_o\in\mathbb{R}^{9\times 3}$ distribui esse erro pelos 9 estados, inclusive os não medidos.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Dinâmica do Erro de Estimação}
+  Com $\mathbf{E}_x=\mathbf{x}-\mathbf{x}_o$ e modelo igual à planta (caso ideal):
+  \begin{equation*}
+    \dot{\mathbf{E}}_x(t)=(\mathbf{A}-\mathbf{K}_o\mathbf{C})\,\mathbf{E}_x(t)
+  \end{equation*}
+
+  \begin{itemize}
+    \item Se todos os autovalores têm parte real negativa, o erro tende a zero para qualquer erro inicial.
+    \item Com o $\mathbf{K}_o$ escolhido, os autovalores têm parte real negativa: erro de estimação \textbf{estável}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Estados Reais e Estimados}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{../figures/observador.png}
+    \caption{Estados reais e estimados após o degrau em $F_{f1}$.}
+  \end{figure}
+\end{frame}

@@ -2,3 +2,5 @@ Etoxilação
 CSTRs
 pourkargar_2017
 Arrhenius
+ZOH
+setpoint

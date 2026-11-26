@@ -1,0 +1,60 @@
+\section{Controle com Ação Integral}
+
+\begin{frame}{Sistema Aumentado}
+  Saídas controladas: frações molares de B, extraídas do estado por $\mathbf{C}$:
+  \begin{equation*}
+    \mathbf{y}=\mathbf{C}\mathbf{x}=
+    \begin{bmatrix} x_{B1} \\ x_{B2} \\ x_{B3} \end{bmatrix}
+  \end{equation*}
+
+  Estado integrador $\mathbf{x}_i\in\mathbb{R}^3$, que acumula o erro de rastreamento:
+  \begin{equation*}
+    \dot{\mathbf{x}}_i=-\mathbf{C}\mathbf{x}
+  \end{equation*}
+
+  Com $\mathbf{z}=\begin{bmatrix}\mathbf{x}\\ \mathbf{x}_i\end{bmatrix}$, o sistema aumentado é:
+  \begin{equation*}
+    \dot{\mathbf{z}}=\hat{\mathbf{A}}\mathbf{z}+\hat{\mathbf{B}}\mathbf{u},
+    \qquad
+    \hat{\mathbf{A}}=
+    \begin{bmatrix} \mathbf{A} & \mathbf{0} \\ -\mathbf{C} & \mathbf{0} \end{bmatrix},
+    \qquad
+    \hat{\mathbf{B}}=
+    \begin{bmatrix} \mathbf{B} \\ \mathbf{0} \end{bmatrix}
+  \end{equation*}
+\end{frame}
+
+\begin{frame}{Lei de Controle e Alocação de Polos}
+  Realimentação do estado aumentado:
+  \begin{equation*}
+    \mathbf{u}=-\hat{\mathbf{K}}\mathbf{z}=-\mathbf{K}\mathbf{x}+\mathbf{K}_i\mathbf{x}_i,
+    \qquad
+    \hat{\mathbf{K}}=\begin{bmatrix}\mathbf{K} & -\mathbf{K}_i\end{bmatrix}
+  \end{equation*}
+  \begin{equation*}
+    \dot{\mathbf{z}}=(\hat{\mathbf{A}}-\hat{\mathbf{B}}\hat{\mathbf{K}})\,\mathbf{z}
+  \end{equation*}
+
+  \begin{itemize}
+    \item $\mathbf{K}\in\mathbb{R}^{3\times 9}$ realimenta a planta e $\mathbf{K}_i\in\mathbb{R}^{3\times 3}$ pondera os integradores.
+    \item $\hat{\mathbf{K}}$ é novamente obtido por \textbf{alocação de polos}, com \texttt{place\_poles}, do SciPy.
+  \end{itemize}
+
+  A malha fechada é simulada com o modelo não linear $\mathbf{f}$:
+  \begin{equation*}
+    \dot{\mathbf{z}}=
+    \begin{bmatrix}
+      \mathbf{f}\big(\mathbf{x},\,\mathbf{u}(\mathbf{z})\big) \\
+      \mathbf{r}-\mathbf{C}\mathbf{x}
+    \end{bmatrix}
+  \end{equation*}
+\end{frame}
+
+\begin{frame}{Resposta ao Controle com Ação Integral}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.95\textwidth,trim=0 22.2cm 0 0, clip]{../figures/controle-integral.png}
+    \includegraphics[width=0.95\textwidth,trim=0 0 0 22.2cm, clip]{../figures/controle-integral.png}
+    \caption{Entradas e estados em malha fechada. A linha tracejada vermelha é o setpoint.}
+  \end{figure}
+\end{frame}

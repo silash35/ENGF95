@@ -17,6 +17,25 @@
 \input{content/2.linearização}
 \input{content/3.estabilidade}
 \input{content/4.formas_canônicas}
+\input{content/5.discretização}
+\input{content/6.controle_regulatório}
+\input{content/7.controle_com_ação_integral}
+\input{content/8.observador}
+
+\section{Considerações Finais}
+
+\begin{frame}
+  \begin{itemize}
+    \item O modelo linearizado em espaço de estados permitiu analisar o sistema de diferentes formas, incluindo representações equivalentes e versões em tempo discreto.
+    \item Controlabilidade e observabilidade confirmaram que o sistema pode ser controlado e que seus estados podem ser estimados a partir de medidas parciais.
+    \item O controle por realimentação de estados regulou o processo, e a ação integral garantiu rastreamento de referência com erro nulo em regime permanente.
+    \item O observador depende da fidelidade do modelo linear à planta não linear, motivando o uso de estruturas mais robustas.
+  \end{itemize}
+
+  \begin{block}{Conclusão geral}
+    As ferramentas clássicas de sistemas lineares caracterizam bem a dinâmica do sistema reator-separador com reciclo, com a limitação de que o modelo linearizado perde precisão longe do ponto de operação.
+  \end{block}
+\end{frame}
 
 \begin{frame}{Bibliografia}
   \bibliography{common/referencias.bib}

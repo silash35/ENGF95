@@ -1,0 +1,41 @@
+\section{Discretização}
+
+\begin{frame}{Discretização do Modelo}
+  Modelo linearizado contínuo:
+  \begin{equation*}
+    \dot{\mathbf{x}}(t)=\mathbf{A}\mathbf{x}(t)+\mathbf{B}\mathbf{u}(t),
+    \qquad
+    \mathbf{y}(t)=\mathbf{C}\mathbf{x}(t)
+  \end{equation*}
+
+  Modelo discreto:
+  \begin{equation*}
+    \mathbf{x}[k+1]=\mathbf{A}_d\mathbf{x}[k]+\mathbf{B}_d\mathbf{u}[k],
+    \qquad
+    \mathbf{y}[k]=\mathbf{C}\mathbf{x}[k]
+  \end{equation*}
+
+  Discretizamos para um período de amostragem $T_s=0{,}02$ h, considerando duas técnicas:
+
+  \begin{itemize}
+    \item \textbf{Euler:} aproxima a derivada por diferenças finitas.
+    \item \textbf{ZOH:} mantém a entrada constante entre amostras, fornecendo uma discretização exata nos instantes de amostragem.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Comparação das Discretizações}
+  \begin{columns}[T]
+    \column{0.65\textwidth}
+    \begin{figure}
+      \centering
+      \includegraphics[width=1\linewidth]{../figures/discretizacao-FR.png}
+      \caption{Resposta ao degrau unitário em $F_R$: temperatura, $x_A$ e $x_B$ no reator 1, no reator 2 e no separador.}
+    \end{figure}
+    \column{0.35\textwidth}
+    \begin{itemize}
+      \item Os dois modelos discretos acompanham o contínuo e convergem para o mesmo valor final.
+      \item No início, Euler ultrapassa a curva contínua e apresenta oscilações, enquanto o ZOH é exato nas amostras.
+      \item Após o transitório, as duas técnicas são praticamente indistinguíveis.
+    \end{itemize}
+  \end{columns}
+\end{frame}
