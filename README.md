@@ -25,6 +25,15 @@ Os notebooks são numerados e devem ser lidos em ordem, porque um pode reaprovei
 - `figures/` → figuras geradas pelos notebooks e imagens usadas na documentação
 - `LaTeX/` → código-fonte em LaTeX dos slides para o trabalho
 
+## Considerações Finais
+
+A análise, feita a partir do modelo linearizado em espaço de estados, mostrou que:
+
+- O sistema pode ser descrito por diferentes representações equivalentes, inclusive em tempo discreto, sem perda de informação relevante sobre a dinâmica;
+- o sistema é controlável e observável, viabilizando o projeto de controladores por realimentação de estados e de observadores a partir de medidas parciais;
+
+De forma geral, as ferramentas clássicas de sistemas lineares descrevem bem a dinâmica do sistema reator-separador com reciclo, com a limitação de que o modelo linearizado perde precisão longe do ponto de operação.
+
 ## Referência
 
 - Pourkargar, D. B., Almansoori, A., & Daoutidis, P. (2017). Distributed model predictive control of process networks: Impact of control architecture. _IFAC-PapersOnLine_, 50(1), 12452–12457. [https://doi.org/10.1016/j.ifacol.2017.08.1920](https://doi.org/10.1016/j.ifacol.2017.08.1920)
