@@ -73,3 +73,18 @@ def is_controlavel(A, B):
     msg = "Sistema controlável" if controlavel else "Sistema incontrolável"
     print(f"Número de estados: {num_estados}; Posto da matriz: {posto}; {msg}")
     return controlavel
+
+
+def is_observavel(A, C):
+    # Matriz de observabilidade
+    Obs = ctrl.obsv(A, C)
+
+    # Teste de observabilidade
+    num_estados = A.shape[0]
+    posto = np.linalg.matrix_rank(Obs)
+    observavel = bool(posto == num_estados)
+
+    # Retorno
+    msg = "Sistema observável" if observavel else "Sistema não observável"
+    print(f"Número de estados: {num_estados}; Posto da matriz: {posto}; {msg}")
+    return observavel
