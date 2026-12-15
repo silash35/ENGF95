@@ -21,6 +21,7 @@
 \input{content/6.controle_regulatório}
 \input{content/7.controle_com_ação_integral}
 \input{content/8.observador}
+\input{content/9.kalman}
 
 \section{Considerações Finais}
 
@@ -30,6 +31,7 @@
     \item Controlabilidade e observabilidade confirmaram que o sistema pode ser controlado e que seus estados podem ser estimados a partir de medidas parciais.
     \item O controle por realimentação de estados regulou o processo, e a ação integral garantiu rastreamento de referência com erro nulo em regime permanente.
     \item O observador depende da fidelidade do modelo linear à planta não linear, motivando o uso de estruturas mais robustas.
+    \item No filtro de Kalman, o \textit{offset} também está presente, mas em menor grau. Mas o filtro atenua com sucesso o ruído das medidas.
   \end{itemize}
 
   \begin{block}{Conclusão geral}

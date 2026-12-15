@@ -1,0 +1,58 @@
+\section{Filtro de Kalman}
+
+\begin{frame}{Modelo Discreto com Ruído}
+  Modelo linearizado discretizado (ZOH, $T_s=0{,}01$~h):
+  \begin{equation*}
+    \mathbf{x}_{k+1}=\mathbf{A}_d\mathbf{x}_k+\mathbf{B}_d\mathbf{u}_k,
+    \qquad
+    \mathbf{y}_k=\mathbf{C}\mathbf{x}_k+\mathbf{v}_k
+  \end{equation*}
+
+  Covariâncias usadas no filtro:
+  \begin{equation*}
+    \mathbf{R}=0{,}3^2\,\mathbf{I}_3,
+    \qquad
+    \mathbf{Q}=\operatorname{diag}\left(0{,}05^2\,\mathbf{I}_3,\;0{,}001^2\,\mathbf{I}_6\right)
+  \end{equation*}
+
+  \begin{itemize}
+    \item Na simulação, somamos às medidas de $T_1$, $T_2$ e $T_3$ um ruído gaussiano ($\mathbf{v}_k$) de média zero e desvio padrão de $0{,}3$~K.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Estrutura do Filtro de Kalman}
+  \begin{columns}[c]
+    \begin{column}{0.60\textwidth}
+      \textbf{Predição} pelo modelo:
+      \begin{align*}
+        \hat{\mathbf{x}}_{k|k-1} & = \mathbf{A}_d\hat{\mathbf{x}}_{k-1|k-1}+\mathbf{B}_d\mathbf{u}_{k-1} \\
+        \mathbf{P}_{k|k-1}       & = \mathbf{A}_d\mathbf{P}_{k-1|k-1}\mathbf{A}_d^{T}+\mathbf{Q}
+      \end{align*}
+
+      \textbf{Atualização} com a medida $\mathbf{y}_k$:
+      \begin{align*}
+        \mathbf{K}_k           & = \mathbf{P}_{k|k-1}\mathbf{C}^{T}\left(\mathbf{C}\mathbf{P}_{k|k-1}\mathbf{C}^{T}+\mathbf{R}\right)^{-1} \\
+        \hat{\mathbf{x}}_{k|k} & = \hat{\mathbf{x}}_{k|k-1}+\mathbf{K}_k\left(\mathbf{y}_k-\mathbf{C}\hat{\mathbf{x}}_{k|k-1}\right)       \\
+        \mathbf{P}_{k|k}       & = (\mathbf{I}-\mathbf{K}_k\mathbf{C})\,\mathbf{P}_{k|k-1}
+      \end{align*}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{itemize}
+        \item $\mathbf{A}_d,\mathbf{B}_d,\mathbf{C}$: modelo discreto
+        \item $\mathbf{P}$: covariância do erro
+        \item $\mathbf{Q}$: covariância do modelo
+        \item $\mathbf{R}$: covariância da medição
+        \item $\mathbf{K}_k$: ganho de Kalman
+        \item $\mathbf{I}$: matriz identidade
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Estados Reais e Estimados}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{../figures/filtro_de_kalman.png}
+    \caption{Temperaturas medidas e estados reais e estimados após o degrau em $F_{f1}$.}
+  \end{figure}
+\end{frame}
