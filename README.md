@@ -31,8 +31,14 @@ A análise, feita a partir do modelo linearizado em espaço de estados, mostrou 
 
 - O sistema pode ser descrito por diferentes representações equivalentes, inclusive em tempo discreto, sem perda de informação relevante sobre a dinâmica;
 - o sistema é controlável e observável, viabilizando o projeto de controladores por realimentação de estados e de observadores a partir de medidas parciais;
+- O controle regulatório proporcional leva o processo de volta ao ponto de operação após uma perturbação em $T_1$;
+- com ação integral, o sistema aumentado (12 estados) também é controlável. As frações molares $x_{B1}$, $x_{B2}$ e $x_{B3}$ seguem referências em degrau com erro nulo em regime permanente, mesmo com o controlador aplicado à planta não linear;
+- o observador com ganho $\mathbf{K}_o$ escolhido manualmente tem erro de estimação estável e acompanha a planta não linear, mas apresenta _offset_, causado pelo descasamento entre modelo linear e planta e pela ausência de ação integral;
+- o filtro de Kalman, com ganho calculado a cada amostra a partir das covariâncias $\mathbf{Q}$ e $\mathbf{R}$, atenua o ruído de medição nas temperaturas e estima bem as frações molares dos reatores. Nas frações molares do separador permanece um _offset_, provavelmente pelo mesmo motivo de modelo linearizado.
 
 De forma geral, as ferramentas clássicas de sistemas lineares descrevem bem a dinâmica do sistema reator-separador com reciclo, com a limitação de que o modelo linearizado perde precisão longe do ponto de operação.
+
+Como trabalhos futuros, sugere-se estruturas de estimação de estados com ação integral ou que incorporem a não linearidade (como o filtro de Kalman estendido), e a linearização em mais de um ponto de operação.
 
 ## Referência
 
